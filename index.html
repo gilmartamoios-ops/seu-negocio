@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comunidade de Consumo e Renda | Seu Negócio</title>
+  <meta name="description" content="Assista ao vídeo e descubra como participar da Comunidade de Consumo e Renda." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0f172a;
+      --whatsapp: #16a34a;
+      --whatsapp-hover: #15803d;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    /* Cabeçalho Minimalista */
+    header {
+      text-align: center;
+      padding: 12px 0 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(24px, 5vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--text-main);
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    /* Bloco do Vídeo */
+    .video-section {
+      margin-bottom: 36px;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      background: #000;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12);
+      border: 1px solid var(--border);
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+    }
+
+    .video-hint {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    /* Card do Quiz */
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+    }
+
+    .quiz-header {
+      margin-bottom: 20px;
+    }
+
+    .quiz-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .quiz-header p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 33.33%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .step {
+      display: none;
+    }
+
+    .step.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .question-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent);
+      background: #f1f5f9;
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .name-input {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text-main);
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .name-input:focus {
+      border-color: var(--accent);
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      gap: 12px;
+    }
+
+    .btn-back {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-back:hover {
+      background: var(--bg);
+      color: var(--text-main);
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--whatsapp);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 16px 20px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-hover);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Comunidade de Consumo e Renda</span>
+      <h1>Entenda como funciona o seu negócio</h1>
+      <p class="subtitle">Assista ao vídeo rápido abaixo e responda 3 perguntas para falar diretamente com o gestor.</p>
+    </header>
+
+    <!-- Vídeo Principal -->
+    <section class="video-section">
+      <div class="video-wrapper">
+        <video id="videoPrincipal" controls playsinline preload="metadata">
+          <source src="./seu-negocio.mp4" type="video/mp4" />
+          Seu navegador não suporta a reprodução deste vídeo.
+        </video>
+      </div>
+      <p class="video-hint">Toque no play acima para assistir (1m40s)</p>
+    </section>
+
+    <!-- Quiz Rápido de Qualificação -->
+    <section class="quiz-card" id="quizSection">
+      <div class="quiz-header">
+        <h2>Passo final: personalize seu atendimento</h2>
+        <p id="stepIndicator">Pergunta 1 de 3</p>
+      </div>
+
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <!-- Pergunta 1 -->
+      <div class="step active" data-step="1">
+        <p class="question-title">1. O que mais chamou sua atenção no vídeo?</p>
+        <div class="options">
+          <button type="button" class="option-btn" onclick="selectOption(1, 'Economizar no consumo inteligente')">
+            Economizar no consumo inteligente
+          </button>
+          <button type="button" class="option-btn" onclick="selectOption(1, 'Gerar uma nova fonte de renda extra')">
+            Gerar uma nova fonte de renda extra
+          </button>
+          <button type="button" class="option-btn" onclick="selectOption(1, 'Construir um negócio próprio em comunidade')">
+            Construir um negócio próprio em comunidade
+          </button>
+        </div>
+      </div>
+
+      <!-- Pergunta 2 -->
+      <div class="step" data-step="2">
+        <p class="question-title">2. Qual é o seu momento atual?</p>
+        <div class="options">
+          <button type="button" class="option-btn" onclick="selectOption(2, 'Quero começar agora e aprender o passo a passo')">
+            Quero começar agora e aprender o passo a passo
+          </button>
+          <button type="button" class="option-btn" onclick="selectOption(2, 'Tenho interesse, mas quero tirar algumas dúvidas antes')">
+            Tenho interesse, mas quero tirar algumas dúvidas antes
+          </button>
+          <button type="button" class="option-btn" onclick="selectOption(2, 'Já empreendo / lidero grupos e quero conhecer a estrutura')">
+            Já empreendo / lidero grupos e quero conhecer a estrutura
+          </button>
+        </div>
+        <div class="nav-row">
+          <button type="button" class="btn-back" onclick="goToStep(1)">← Voltar</button>
+        </div>
+      </div>
+
+      <!-- Pergunta 3 + Envio WhatsApp -->
+      <div class="step" data-step="3">
+        <p class="question-title">3. Como podemos te chamar no WhatsApp?</p>
+        <input
+          type="text"
+          id="leadName"
+          class="name-input"
+          placeholder="Digite seu nome"
+          autocomplete="name"
+        />
+        <button type="button" class="btn-whatsapp" onclick="enviarWhatsApp()">
+          Continuar no WhatsApp Business →
+        </button>
+        <div class="nav-row">
+          <button type="button" class="btn-back" onclick="goToStep(2)">← Voltar</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Comunidade de Consumo e Renda • Mobilização e Tecnologia
+    </footer>
+  </div>
+
+  <script>
+    // Número padrão do WhatsApp Business (55 + DDD 22 + 997771989)
+    const WHATSAPP_PADRAO = "5522997771989";
+
+    // Permite sobrescrever o WhatsApp ou identificar o gestor via URL
+    // Exemplos: ?whats=5522999999999 ou ?gestor=Gilmar
+    const params = new URLSearchParams(window.location.search);
+    const whatsParam = (params.get("whats") || "").replace(/\D/g, "");
+    const gestorParam = params.get("gestor") || params.get("ref") || "";
+    const whatsappDestino = whatsParam.length >= 12 ? whatsParam : WHATSAPP_PADRAO;
+
+    const respostas = {
+      interesse: "",
+      momento: ""
+    };
+
+    function goToStep(stepNumber) {
+      document.querySelectorAll(".step").forEach((el) => {
+        el.classList.remove("active");
+      });
+      const target = document.querySelector(`.step[data-step="${stepNumber}"]`);
+      if (target) target.classList.add("active");
+
+      document.getElementById("stepIndicator").textContent = `Pergunta ${stepNumber} de 3`;
+      document.getElementById("progressFill").style.width = `${(stepNumber / 3) * 100}%`;
+    }
+
+    function selectOption(step, value) {
+      if (step === 1) {
+        respostas.interesse = value;
+        goToStep(2);
+      } else if (step === 2) {
+        respostas.momento = value;
+        goToStep(3);
+        setTimeout(() => document.getElementById("leadName").focus(), 100);
+      }
+    }
+
+    function enviarWhatsApp() {
+      const nome = document.getElementById("leadName").value.trim() || "Visitante";
+
+      let linhas = [
+        `Olá! Meu nome é *${nome}*.`,
+        `Acabei de assistir ao vídeo *Seu Negócio* na página da Comunidade de Consumo e Renda.`,
+        ``,
+        `• *Interesse:* ${respostas.interesse}`,
+        `• *Momento:* ${respostas.momento}`
+      ];
+
+      if (gestorParam) {
+        linhas.push(`• *Indicação:* ${gestorParam}`);
+      }
+
+      linhas.push(``, `Gostaria de conversar sobre os próximos passos.`);
+
+      const textoEncoded = encodeURIComponent(linhas.join("\n"));
+      const urlWhats = `https://wa.me/${whatsappDestino}?text=${textoEncoded}`;
+      window.open(urlWhats, "_blank", "noopener,noreferrer");
+    }
+  </script>
+</body>
+</html>
